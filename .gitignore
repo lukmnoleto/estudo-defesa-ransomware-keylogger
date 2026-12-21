@@ -1,0 +1,17 @@
+# Segredos, chaves e logs de laboratorio nunca devem ser versionados
+*.key
+*.pem
+.env
+.env.*
+log.txt
+*.log
+LEIA*ISSO.txt
+
+# Arquivos compactados locais
+*.zip
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
