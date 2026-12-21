@@ -25,22 +25,22 @@ O foco é entender de forma clara como funcionam:
     - Foram utilizados temporizadores combinados biblioteca `smtplib` para enviar periodicamente e-mails com os buffers de teclas para o atacante.
  
 ---
-### 4. Análise de Segurança de Código
+  ### 4. Análise de Segurança de Código
 
-> [!TIP] Lição Crítica de Segurança de Aplicações
-> Durante a revisão estática do material de referência do curso, observa-se uma lição fundamental de **DevSecOps**:
-> - **Risco de Credenciais *Hardcoded*:** embutir endereços de e-mail e *App Passwords* diretamente no código-fonte permite que qualquer analista de resposta a incidentes (ou varredura automatizada como o *GitHub Secret Scanning*) extraia imediatamente a credencial em texto claro.
-> - **Boa Prática Defensiva:** em projetos legítimos de automação e envio de notificações, segredos nunca devem constar no código ou no histórico Git; devem ser injetados via cofres de segredos ou variáveis de ambiente (`os.getenv`), acompanhados de regras estritas no `.gitignore` e *pre-commit hooks* de detecção de segredos (ex.: `gitleaks`).
+  > [!TIP] Lição Crítica de Segurança de Aplicações
+  > Durante a revisão estática do material de referência do curso, observa-se uma lição fundamental de **DevSecOps**:
+  > - **Risco de Credenciais *Hardcoded*:** embutir endereços de e-mail e *App Passwords* diretamente no código-fonte permite que qualquer analista de resposta a incidentes (ou varredura automatizada como o *GitHub Secret Scanning*) extraia imediatamente a credencial em texto claro.
+  > - **Boa Prática Defensiva:** em projetos legítimos de automação e envio de notificações, segredos nunca devem constar no código ou no histórico Git; devem ser injetados via cofres de segredos ou variáveis de ambiente (`os.getenv`), acompanhados de regras estritas no `.gitignore` e *pre-commit hooks* de detecção de segredos (ex.: `gitleaks`).
 ---
-### 5. Mitigação
-1. **Autenticação Multifator (MFA):**
-   -Mesmo que a senha seja vazada por keylogger ou dentre outras formas, o uso de **MFA** (FIDO2/Passkeys ou TOTP)  impede a reutilização direta da credencial capturada de ter final trágico.
-3. **Filtragem de Egresso (*Egress Firewalling*):**
-   -A restrição de estações de usuários com permissão para abrir conexões diretas de saída nas portas `25`, `465` ou `587` para servidores SMTP externos na Internet. O bloqueio no firewall de borda neutraliza imediatamente esse canal de exfiltração.
-5. **Auditoria de Processos e Persistência:**//
-   -Monitoramento de instâncias inesperadas de `python.exe` / `pythonw.exe` em máquinas que não são de desenvolvimento, verificação de chaves de inicialização (`Run` / `RunOnce`, Tarefas Agendadas, pasta *Startup*) via **Sysinternals Autoruns** e políticas de *Application Allowlisting*.
-7.  **Isolamento de Entrada Sensível:**
-   -Uso de gerenciadores de senhas com preenchimento protegido / extensão autenticada (evitando digitação manual de senhas longas no teclado) e atualização constante do sistema operacional e agentes de segurança(Antivirus).
+  ### 5. Mitigação
+  1. **Autenticação Multifator (MFA):**
+     -Mesmo que a senha seja vazada por keylogger ou dentre outras formas, o uso de **MFA** (FIDO2/Passkeys ou TOTP)  impede a reutilização direta da credencial capturada de ter final trágico.
+  3. **Filtragem de Egresso (*Egress Firewalling*):**
+     -A restrição de estações de usuários com permissão para abrir conexões diretas de saída nas portas `25`, `465` ou `587` para servidores SMTP externos na Internet. O bloqueio no firewall de borda neutraliza imediatamente esse canal de exfiltração.
+  5. **Auditoria de Processos e Persistência:**//
+     -Monitoramento de instâncias inesperadas de `python.exe` / `pythonw.exe` em máquinas que não são de desenvolvimento, verificação de chaves de inicialização (`Run` / `RunOnce`, Tarefas Agendadas, pasta *Startup*) via **Sysinternals Autoruns** e políticas de *Application Allowlisting*.
+  7.  **Isolamento de Entrada Sensível:**
+     -Uso de gerenciadores de senhas com preenchimento protegido / extensão autenticada (evitando digitação manual de senhas longas no teclado) e atualização constante do sistema operacional e agentes de segurança(Antivirus).
     
 
 
